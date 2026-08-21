@@ -288,3 +288,20 @@ docker-compose.yml.bak
 
 # CLI local cache/state
 .playwright-cli
+
+# graphify — shared knowledge-graph skill + session-start hook are intentionally tracked.
+# The blanket .claude/ excludes above are for *local agent state*; the paths
+# re-included below are *shared project config*. The `**` negations are required
+# because `.claude/**` matches every descendant file individually, and a negation
+# ending in `/` only matches directories. Anything not listed here
+# (sessions/, worktrees/, state.json, settings.local.json, ...) stays ignored.
+!/.claude/
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/graphify/
+!/.claude/skills/graphify/**
+!/.claude/hooks/
+!/.claude/hooks/**
+!/.claude/settings.json
+!/.claude/CLAUDE.md
